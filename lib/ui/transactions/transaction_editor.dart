@@ -436,11 +436,13 @@ class _Keypad extends StatelessWidget {
                           padding: const EdgeInsets.all(4),
                           child: key == 'save'
                               ? _SaveKey(
+                                  key: const ValueKey('keypad-save'),
                                   color: accent,
                                   enabled: canSave,
                                   onTap: onSave,
                                 )
                               : _Key(
+                                  key: ValueKey('keypad-$key'),
                                   label: key,
                                   onTap: () => onKey(key),
                                   isOp: !RegExp(r'^[0-9.]$').hasMatch(key),
@@ -458,7 +460,12 @@ class _Keypad extends StatelessWidget {
 }
 
 class _Key extends StatelessWidget {
-  const _Key({required this.label, required this.onTap, required this.isOp});
+  const _Key({
+    super.key,
+    required this.label,
+    required this.onTap,
+    required this.isOp,
+  });
 
   final String label;
   final VoidCallback onTap;
@@ -495,6 +502,7 @@ class _Key extends StatelessWidget {
 
 class _SaveKey extends StatelessWidget {
   const _SaveKey({
+    super.key,
     required this.color,
     required this.enabled,
     required this.onTap,
