@@ -40,3 +40,11 @@ full_log.txt
 
 **/serviceAccountKey.json
 **/firebase-adminsdk-*.json
+
+# Editor settings (machine-specific)
+.vscode/
+
+# Firebase CLI cache and emulator logs
+.firebase/
+firestore-debug.log
+ui-debug.log
