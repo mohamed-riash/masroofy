@@ -1,24 +1,24 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/app.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/core/utils/formatters.dart';
-import 'package:personal_expense_tracker/data/repositories/auth_repository.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_cubit.dart';
-import 'package:personal_expense_tracker/logic/settings/settings_cubit.dart';
-import 'package:personal_expense_tracker/services/biometric_service.dart';
-import 'package:personal_expense_tracker/services/export_service.dart';
-import 'package:personal_expense_tracker/services/notification_service.dart';
-import 'package:personal_expense_tracker/ui/common/app_logo.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
-import 'package:personal_expense_tracker/ui/common/widgets.dart';
-import 'package:personal_expense_tracker/ui/planning/categories_screen.dart';
-import 'package:personal_expense_tracker/ui/settings/account_screen.dart';
+import 'package:masroofy/app.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/core/utils/formatters.dart';
+import 'package:masroofy/data/repositories/auth_repository.dart';
+import 'package:masroofy/logic/finance/finance_cubit.dart';
+import 'package:masroofy/logic/settings/settings_cubit.dart';
+import 'package:masroofy/services/biometric_service.dart';
+import 'package:masroofy/services/export_service.dart';
+import 'package:masroofy/services/notification_service.dart';
+import 'package:masroofy/ui/common/app_logo.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
+import 'package:masroofy/ui/common/widgets.dart';
+import 'package:masroofy/ui/planning/categories_screen.dart';
+import 'package:masroofy/ui/settings/account_screen.dart';
 
 /// Shown in Settings; must match `version:` in pubspec.yaml
 /// (test/app_version_test.dart checks it).
-const String kAppVersion = '2.1.0';
+const String kAppVersion = '2.1.1';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

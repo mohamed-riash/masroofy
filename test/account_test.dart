@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:personal_expense_tracker/core/l10n/strings.dart';
-import 'package:personal_expense_tracker/data/repositories/auth_repository.dart';
-import 'package:personal_expense_tracker/ui/auth/auth_messages.dart';
-import 'package:personal_expense_tracker/ui/settings/account_screen.dart';
+import 'package:masroofy/core/l10n/strings.dart';
+import 'package:masroofy/data/repositories/auth_repository.dart';
+import 'package:masroofy/ui/auth/auth_messages.dart';
+import 'package:masroofy/ui/settings/account_screen.dart';
 
 void main() {
   group('initialsFor', () {

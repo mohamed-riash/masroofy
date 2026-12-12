@@ -3,13 +3,13 @@ import 'dart:ui' show Color;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:personal_expense_tracker/core/l10n/strings.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/core/utils/formatters.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_state.dart';
+import 'package:masroofy/core/l10n/strings.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/core/utils/formatters.dart';
+import 'package:masroofy/logic/finance/finance_state.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
-import 'package:personal_expense_tracker/core/utils/error_reporter.dart';
+import 'package:masroofy/core/utils/error_reporter.dart';
 
 /// Local reminders for bills, debts, gameyas and a daily logging nudge.
 ///

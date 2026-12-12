@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:personal_expense_tracker/ui/settings/settings_screen.dart';
+import 'package:masroofy/ui/settings/settings_screen.dart';
 
 void main() {
   test('kAppVersion matches the version in pubspec.yaml', () {

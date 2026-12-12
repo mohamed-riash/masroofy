@@ -15,7 +15,7 @@ and see where your money actually goes.
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter)
 [![License](https://img.shields.io/badge/license-proprietary-lightgrey)](LICENSE)
 
-**[⬇ Download for Android](https://expense-tracker-app-7140e.web.app)**
+**[⬇ Download for Android](https://masroofyapp.web.app)**
 
 </div>
 
@@ -128,7 +128,7 @@ intermittently.
   powershell -File tool/release.ps1
   ```
   It builds the signed APK, attaches it to a GitHub release `v<version>`, and updates the
-  [download page](https://expense-tracker-app-7140e.web.app) (source in [`download/`](download)).
+  [download page](https://masroofyapp.web.app) (source in [`download/`](download)).
 
 ### Icons and splash
 The icon is drawn in code: edit `tool/generate_icon.py`, then

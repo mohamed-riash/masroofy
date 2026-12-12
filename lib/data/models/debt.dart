@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/core/utils/parse.dart';
-import 'package:personal_expense_tracker/data/models/enums.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/core/utils/parse.dart';
+import 'package:masroofy/data/models/enums.dart';
 
 /// Money lent to or borrowed from a person ("سلف").
 class Debt extends Equatable {
