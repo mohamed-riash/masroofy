@@ -29,7 +29,12 @@ $version = (Select-String -Path 'pubspec.yaml' -Pattern '^version:\s*([^+\s]+)')
 $tag = "v$version"
 
 function Get-GitHubToken {
-  $out = "protocol=https`nhost=github.com`n`n" | git credential fill
+  # Windows PowerShell mangles text piped into native commands (git then
+  # reports "missing protocol field"), so feed git a file through cmd.
+  $request = [IO.Path]::GetTempFileName()
+  [IO.File]::WriteAllText($request, "protocol=https`nhost=github.com`n`n")
+  try { $out = cmd /c "git credential fill < `"$request`"" }
+  finally { Remove-Item $request }
   $line = $out | Where-Object { $_ -like 'password=*' } | Select-Object -First 1
   if (-not $line) { throw 'No GitHub credentials found in git credential manager.' }
   return $line.Substring('password='.Length)
