@@ -21,7 +21,7 @@ param([switch]$SkipBuild, [switch]$PageOnly)
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 
-$repo = 'mohamed-riash/personal_expense_tracker'
+$repo = 'mohamed-riash/masroofy'
 $apk = 'build/app/outputs/flutter-apk/app-release.apk'
 $assetName = 'masroofy.apk'
 
