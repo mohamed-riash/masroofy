@@ -1,5 +1,5 @@
-import 'package:personal_expense_tracker/core/l10n/strings.dart';
-import 'package:personal_expense_tracker/data/repositories/auth_repository.dart';
+import 'package:masroofy/core/l10n/strings.dart';
+import 'package:masroofy/data/repositories/auth_repository.dart';
 
 /// User-facing text for an [AuthFailure].
 String authFailureMessage(S s, AuthFailure f) => switch (f) {

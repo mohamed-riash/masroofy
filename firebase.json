@@ -2,24 +2,41 @@
   "firestore": {
     "rules": "firestore.rules"
   },
-  "hosting": {
-    "public": "build/download_site",
-    "ignore": [
-      "firebase.json",
-      "**/.*"
-    ],
-    "headers": [
-      {
-        "source": "**",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
-      }
-    ]
-  },
+  "hosting": [
+    {
+      "site": "masroofyapp",
+      "public": "build/download_site",
+      "ignore": [
+        "firebase.json",
+        "**/.*"
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "expense-tracker-app-7140e",
+      "public": "build/download_site",
+      "ignore": [
+        "**"
+      ],
+      "redirects": [
+        {
+          "source": "**",
+          "destination": "https://masroofyapp.web.app",
+          "type": 301
+        }
+      ]
+    }
+  ],
   "flutter": {
     "platforms": {
       "android": {

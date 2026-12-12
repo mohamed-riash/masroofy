@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/domain/subscription_scheduler.dart';
-import 'package:personal_expense_tracker/core/utils/error_reporter.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/domain/subscription_scheduler.dart';
+import 'package:masroofy/core/utils/error_reporter.dart';
 
 /// All of a user's financial data in Firestore, under `users/{uid}/...`.
 ///

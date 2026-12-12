@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:personal_expense_tracker/data/models/enums.dart';
-import 'package:personal_expense_tracker/domain/smart_parser.dart';
+import 'package:masroofy/data/models/enums.dart';
+import 'package:masroofy/domain/smart_parser.dart';
 
 void main() {
   final now = DateTime(2026, 12, 12, 20);

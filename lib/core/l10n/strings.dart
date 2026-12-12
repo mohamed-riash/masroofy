@@ -1,4 +1,4 @@
-import 'package:personal_expense_tracker/data/models/enums.dart';
+import 'package:masroofy/data/models/enums.dart';
 
 /// All user-facing text, in Arabic (default) and English.
 ///
@@ -45,6 +45,8 @@ class S {
   String get optional => _('اختياري', 'Optional');
   String get required => _('مطلوب', 'Required');
   String get invalidAmount => _('اكتب مبلغ صحيح', 'Enter a valid amount');
+  String amountTooLarge(String max) =>
+      _('أقصى مبلغ مسموح $max', 'The maximum amount is $max');
   String get deleted => _('اتحذف', 'Deleted');
   String get undo => _('تراجع', 'Undo');
   String get saved => _('اتحفظ', 'Saved');

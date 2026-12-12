@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/domain/insights.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_cubit.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/domain/insights.dart';
+import 'package:masroofy/logic/finance/finance_cubit.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
 
 String insightText(BuildContext context, Insight i) {
   final s = context.s;

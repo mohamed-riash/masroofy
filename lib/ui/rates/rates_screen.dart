@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/data/repositories/rates_repository.dart';
-import 'package:personal_expense_tracker/logic/rates/rates_cubit.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
-import 'package:personal_expense_tracker/ui/common/form_widgets.dart';
-import 'package:personal_expense_tracker/ui/common/widgets.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/data/repositories/rates_repository.dart';
+import 'package:masroofy/logic/rates/rates_cubit.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
+import 'package:masroofy/ui/common/form_widgets.dart';
+import 'package:masroofy/ui/common/widgets.dart';
 
 class RatesScreen extends StatelessWidget {
   const RatesScreen({super.key});
@@ -230,6 +230,7 @@ class _ConverterState extends State<_Converter> {
                   controller: _amount,
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
+                  inputFormatters: amountInputFormatters,
                   decoration: InputDecoration(labelText: context.s.amount),
                 ),
               ),

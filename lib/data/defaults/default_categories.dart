@@ -1,5 +1,5 @@
-import 'package:personal_expense_tracker/data/models/category.dart';
-import 'package:personal_expense_tracker/data/models/enums.dart';
+import 'package:masroofy/data/models/category.dart';
+import 'package:masroofy/data/models/enums.dart';
 
 /// Built-in categories. Their ids are stable: transactions reference them.
 abstract final class DefaultCategories {

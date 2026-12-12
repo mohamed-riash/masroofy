@@ -7,8 +7,8 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:personal_expense_tracker/core/utils/error_reporter.dart';
-import 'package:personal_expense_tracker/firebase_options.dart';
+import 'package:masroofy/core/utils/error_reporter.dart';
+import 'package:masroofy/firebase_options.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// `--dart-define=USE_FIREBASE_EMULATOR=true` points Auth and Firestore at the
