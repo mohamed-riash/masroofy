@@ -495,4 +495,73 @@ class S {
   String get insightStart => _(
       'ابدأ سجّل مصاريفك وهنطلعلك تحليلات تساعدك توفر',
       'Start logging and we\'ll surface insights to help you save');
+
+  // Account management
+  String get accountSettings => _('إعدادات الحساب', 'Account settings');
+  String get profile => _('الملف الشخصي', 'Profile');
+  String get editName => _('تعديل الاسم', 'Edit name');
+  String get nameRequired => _('اكتب اسمك', 'Enter your name');
+  String get nameUpdated => _('الاسم اتغيّر ✓', 'Name updated ✓');
+  String get changePassword => _('تغيير كلمة السر', 'Change password');
+  String get currentPassword => _('كلمة السر الحالية', 'Current password');
+  String get newPassword => _('كلمة السر الجديدة', 'New password');
+  String get confirmNewPassword =>
+      _('تأكيد كلمة السر الجديدة', 'Confirm new password');
+  String get passwordChanged =>
+      _('كلمة السر اتغيّرت ✓', 'Password changed ✓');
+  String get samePassword => _('كلمة السر الجديدة لازم تكون مختلفة',
+      'The new password must be different');
+  String get wrongPassword =>
+      _('كلمة السر الحالية غلط', 'Current password is incorrect');
+  String get requiresRecentLogin => _(
+      'لأمانك، اخرج وادخل تاني وبعدين جرّب',
+      'For your security, sign out, sign in again and retry');
+  String get changeEmail => _('تغيير الإيميل', 'Change email');
+  String get newEmail => _('الإيميل الجديد', 'New email');
+  String get sameEmail =>
+      _('ده نفس إيميلك الحالي', 'That is already your email');
+  String get changeEmailHint => _(
+      'هنبعت لينك تأكيد على الإيميل الجديد، والإيميل مش هيتغيّر غير لما تفتحه.',
+      "We'll send a confirmation link to the new address. Your email changes only after you open it.");
+  String emailChangeSent(String email) => _(
+      'بعتنا لينك التأكيد على $email — افتحه وبعدين ادخل بالإيميل الجديد',
+      'Confirmation link sent to $email — open it, then sign in with the new email');
+  String get sendLink => _('ابعت اللينك', 'Send link');
+  String get emailVerified => _('الإيميل متأكد', 'Email verified');
+  String get emailNotVerified => _('الإيميل مش متأكد', 'Email not verified');
+  String get verifyEmail => _('تأكيد الإيميل', 'Verify email');
+  String get verifyEmailHint => _(
+      'أكّد إيميلك علشان تقدر ترجّع حسابك لو نسيت كلمة السر',
+      'Verify your email so you can recover your account if you forget your password');
+  String get verificationSent => _(
+      'بعتنا لينك التأكيد على إيميلك، افتحه وارجع دوس "تحديث"',
+      'Verification link sent — open it, then tap "Refresh"');
+  String get refresh => _('تحديث', 'Refresh');
+  String get stillNotVerified => _('لسه الإيميل مش متأكد',
+      'Email is still not verified');
+  String get resetByEmail =>
+      _('ابعتلي لينك أغيّر بيه كلمة السر', 'Email me a reset link');
+  String get resetByEmailHint => _('لو مش فاكر كلمة السر الحالية',
+      "If you don't remember your current password");
+  String memberSince(String date) =>
+      _('معانا من $date', 'Member since $date');
+  String get statTransactions => _('معاملة', 'Transactions');
+  String get statDays => _('يوم تسجيل', 'Days logged');
+  String get statWallets => _('محفظة', 'Wallets');
+  String get dangerZone => _('منطقة الخطر', 'Danger zone');
+  String get deleteAccount => _('حذف الحساب نهائيًا', 'Delete account');
+  String get deleteAccountHint => _(
+      'هيتمسح حسابك وكل بياناتك ومفيش رجوع',
+      'Your account and all your data will be erased for good');
+  String get deleteAccountWarning => _(
+      'هيتمسح حسابك وكل معاملاتك ومحافظك وميزانياتك وأهدافك وديونك وجمعياتك واشتراكاتك نهائيًا. مفيش أي طريقة ترجّعهم.\n\nلو عايز نسخة، صدّر معاملاتك CSV الأول.',
+      'Your account and every transaction, wallet, budget, goal, debt, gameya and subscription will be erased permanently. This cannot be undone.\n\nExport your transactions to CSV first if you want a copy.');
+  String get typePasswordToConfirm =>
+      _('اكتب كلمة السر للتأكيد', 'Enter your password to confirm');
+  String get deleteForever => _('امسح نهائيًا', 'Delete forever');
+  String get accountDeleted =>
+      _('الحساب اتمسح. نتمنى نشوفك تاني 👋', 'Account deleted. Hope to see you again 👋');
+  String get deleting => _('جاري الحذف…', 'Deleting…');
+  String get needsInternet =>
+      _('العملية دي محتاجة إنترنت', 'This needs an internet connection');
 }

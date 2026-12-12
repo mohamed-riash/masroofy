@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:personal_expense_tracker/core/theme/app_colors.dart';
 import 'package:personal_expense_tracker/core/ui.dart';
 import 'package:personal_expense_tracker/data/repositories/auth_repository.dart';
+import 'package:personal_expense_tracker/ui/auth/auth_messages.dart';
 import 'package:personal_expense_tracker/ui/auth/onboarding_screen.dart';
 import 'package:personal_expense_tracker/ui/common/app_logo.dart';
 import 'package:personal_expense_tracker/ui/common/app_scope.dart';
@@ -34,18 +35,7 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
-  String _message(AuthFailure f) {
-    final s = context.s;
-    return switch (f) {
-      AuthFailure.invalidEmail => s.invalidEmail,
-      AuthFailure.weakPassword => s.weakPassword,
-      AuthFailure.emailInUse => s.emailInUse,
-      AuthFailure.wrongCredentials => s.wrongCredentials,
-      AuthFailure.tooManyRequests => s.tooManyRequests,
-      AuthFailure.network => s.noInternet,
-      AuthFailure.unknown => s.somethingWrong,
-    };
-  }
+  String _message(AuthFailure f) => authFailureMessage(context.s, f);
 
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
