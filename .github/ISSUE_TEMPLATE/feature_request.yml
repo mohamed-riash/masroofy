@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an idea for Masroofy.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve?
+      placeholder: I pay my rent in two parts and can't track that easily…
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
