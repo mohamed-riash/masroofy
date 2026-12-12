@@ -24,7 +24,7 @@ dependencies:
   firebase_crashlytics: ^6.1.0
 
   # Networking (exchange & gold rates)
-  dio: ^5.4.0
+  dio: ^5.11.1
 
   # Formatting & charts
   intl: ^0.20.3
