@@ -9,6 +9,7 @@ import 'package:personal_expense_tracker/core/utils/formatters.dart';
 import 'package:personal_expense_tracker/logic/finance/finance_state.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:personal_expense_tracker/core/utils/error_reporter.dart';
 
 /// Local reminders for bills, debts, gameyas and a daily logging nudge.
 ///
@@ -47,8 +48,8 @@ class NotificationService {
         ),
       );
       _ready = true;
-    } catch (e) {
-      debugPrint('Notifications unavailable: $e');
+    } catch (e, st) {
+      ErrorReporter.report(e, st, reason: 'Notifications unavailable');
     }
   }
 
@@ -177,8 +178,8 @@ class NotificationService {
           matchDateTimeComponents: DateTimeComponents.time,
         );
       }
-    } catch (e) {
-      debugPrint('Scheduling reminders failed: $e');
+    } catch (e, st) {
+      ErrorReporter.report(e, st, reason: 'Scheduling reminders failed');
       _lastSignature = '';
     }
   }

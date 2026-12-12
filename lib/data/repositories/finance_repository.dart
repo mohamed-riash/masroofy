@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
 import 'package:personal_expense_tracker/data/models/models.dart';
 import 'package:personal_expense_tracker/domain/subscription_scheduler.dart';
+import 'package:personal_expense_tracker/core/utils/error_reporter.dart';
 
 /// All of a user's financial data in Firestore, under `users/{uid}/...`.
 ///
@@ -70,7 +70,7 @@ class FinanceRepository {
 
   void _fire(Future<void> future) {
     unawaited(future.catchError((Object e, StackTrace st) {
-      debugPrint('Firestore write failed: $e');
+      ErrorReporter.report(e, st, reason: 'Firestore write failed');
       if (!_errors.isClosed) _errors.add(e);
     }));
   }
@@ -86,9 +86,9 @@ class FinanceRepository {
       for (final doc in snap.docs) {
         try {
           list.add(parse(doc.data(), doc.id));
-        } catch (e) {
+        } catch (e, st) {
           // A single malformed document must not break the whole screen.
-          debugPrint('Skipping malformed $collection/${doc.id}: $e');
+          ErrorReporter.report(e, st, reason: 'Malformed $collection document');
         }
       }
       return list;

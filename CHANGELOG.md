@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.1.0 — Release readiness
+
+### New
+- Account settings: edit name, change password or email, verify email, reset by email, delete account with all data.
+- Firebase Crashlytics (release builds only) with handled-error reporting.
+- End-to-end integration tests against the Firebase Local Emulator Suite.
+- CI builds the Android release and the iOS app (no signing).
+
+### Changed
+- Package / bundle id is now `com.masroofy.app` (new Firebase Android & iOS apps). Install it fresh; it does not replace the old `com.example…` build.
+- Release builds are signed with a dedicated upload key and shrunk with R8.
+- iOS minimum version 15.0 (required by Firebase).
+
 ## 2.0.0 — Masroofy
 
 A ground-up rewrite of the app.
