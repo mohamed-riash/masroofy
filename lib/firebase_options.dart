@@ -52,7 +52,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyChW3j-kx0lGQmsKP_dQ3a4CLEs5PZjwGA',
-    appId: '1:122557499469:android:69016011459efbf41f7404',
+    appId: '1:122557499469:android:6d598aec68ad52c71f7404',
     messagingSenderId: '122557499469',
     projectId: 'expense-tracker-app-7140e',
     databaseURL: 'https://expense-tracker-app-7140e-default-rtdb.firebaseio.com',
@@ -61,22 +61,22 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDDjm1IxuiuMubg-di2CTQLcW2p-CKNiXo',
-    appId: '1:122557499469:ios:e8bc5302a1d192c01f7404',
+    appId: '1:122557499469:ios:c0b61ce5758ce1dd1f7404',
     messagingSenderId: '122557499469',
     projectId: 'expense-tracker-app-7140e',
     databaseURL: 'https://expense-tracker-app-7140e-default-rtdb.firebaseio.com',
     storageBucket: 'expense-tracker-app-7140e.firebasestorage.app',
-    iosBundleId: 'com.example.personalExpenseTracker',
+    iosBundleId: 'com.masroofy.app',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDDjm1IxuiuMubg-di2CTQLcW2p-CKNiXo',
-    appId: '1:122557499469:ios:e8bc5302a1d192c01f7404',
+    appId: '1:122557499469:ios:c0b61ce5758ce1dd1f7404',
     messagingSenderId: '122557499469',
     projectId: 'expense-tracker-app-7140e',
     databaseURL: 'https://expense-tracker-app-7140e-default-rtdb.firebaseio.com',
     storageBucket: 'expense-tracker-app-7140e.firebasestorage.app',
-    iosBundleId: 'com.example.personalExpenseTracker',
+    iosBundleId: 'com.masroofy.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(

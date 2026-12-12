@@ -8,7 +8,7 @@
 PRODUCT_NAME = personal_expense_tracker
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.example.personalExpenseTracker
+PRODUCT_BUNDLE_IDENTIFIER = com.masroofy.app
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 com.example. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 Masroofy. All rights reserved.

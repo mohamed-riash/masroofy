@@ -86,8 +86,53 @@ firebase deploy --only firestore:rules
 ### Tests
 ```bash
 flutter analyze
-flutter test
+flutter test            # 69 unit & widget tests
 ```
+
+End-to-end tests (`integration_test/`) drive the real app on a device or
+emulator — sign up, add an expense, rename, change password and email, delete
+the account — against the **Firebase Local Emulator Suite**, never production:
+
+```powershell
+powershell -File tool/integration_test.ps1 [-Device emulator-5554]
+```
+
+The app connects to the emulators only when built with
+`--dart-define=USE_FIREBASE_EMULATOR=true`; the test refuses to run without it.
+Debug builds allow plain HTTP to `127.0.0.1` / `localhost` / `10.0.2.2` only
+(`android/app/src/debug/res/xml/network_security_config.xml`) so they can reach
+the emulators; release builds allow no cleartext traffic.
+
+On an Android Studio emulator, start it **with a window** (`-gpu host`): the
+headless build (`-no-window`) crashed intermittently on this machine.
+
+### Release builds & signing
+- Package / bundle id: **`com.masroofy.app`**.
+- Release builds are signed with an upload key read from
+  `android/key.properties` (git-ignored):
+  ```properties
+  storePassword=...
+  keyPassword=...
+  keyAlias=upload
+  storeFile=C:/path/to/masroofy-upload.jks
+  ```
+  Without that file (CI, a fresh clone) release builds fall back to the debug
+  key. **Back up the keystore and its password** — Play App Signing can reset
+  a lost upload key, but only through Play support.
+- Release builds are shrunk with R8 (`android/app/proguard-rules.pro`).
+- Crash reporting: **Firebase Crashlytics**, enabled in release builds only.
+  Uncaught Flutter/async errors are fatal reports; handled-but-unexpected
+  errors go through `ErrorReporter.report`.
+
+```bash
+flutter build appbundle          # for Google Play
+flutter build apk --release      # for side-loading
+```
+
+### CI
+GitHub Actions runs analyze + unit tests and an Android release build on
+every PR. The iOS build (`flutter build ios --no-codesign`, macOS runner) runs
+after merging to `main` or on demand.
 
 ### Regenerating icons & splash
 The icon is drawn in code — edit `tool/generate_icon.py` and run:
