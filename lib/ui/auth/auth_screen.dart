@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/data/repositories/auth_repository.dart';
-import 'package:personal_expense_tracker/ui/auth/auth_messages.dart';
-import 'package:personal_expense_tracker/ui/auth/onboarding_screen.dart';
-import 'package:personal_expense_tracker/ui/common/app_logo.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/data/repositories/auth_repository.dart';
+import 'package:masroofy/ui/auth/auth_messages.dart';
+import 'package:masroofy/ui/auth/onboarding_screen.dart';
+import 'package:masroofy/ui/common/app_logo.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});

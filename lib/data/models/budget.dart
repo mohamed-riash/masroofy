@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/core/utils/parse.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/core/utils/parse.dart';
 
 /// A spending limit.
 ///

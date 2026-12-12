@@ -12,16 +12,17 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:personal_expense_tracker/app.dart';
-import 'package:personal_expense_tracker/bootstrap.dart';
-import 'package:personal_expense_tracker/core/l10n/strings.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/data/repositories/finance_repository.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_cubit.dart';
-import 'package:personal_expense_tracker/ui/settings/account_screen.dart';
-import 'package:personal_expense_tracker/ui/shell/app_shell.dart';
-import 'package:personal_expense_tracker/ui/transactions/transaction_editor.dart';
+import 'package:masroofy/app.dart';
+import 'package:masroofy/bootstrap.dart';
+import 'package:masroofy/core/l10n/strings.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/data/repositories/finance_repository.dart';
+import 'package:masroofy/domain/calculator.dart';
+import 'package:masroofy/logic/finance/finance_cubit.dart';
+import 'package:masroofy/ui/settings/account_screen.dart';
+import 'package:masroofy/ui/shell/app_shell.dart';
+import 'package:masroofy/ui/transactions/transaction_editor.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const s = S(false); // The tests run the app in English.
@@ -90,6 +91,28 @@ void main() {
     await pumpUntil(tester, find.byTooltip(s.newTransaction));
     await tester.tap(find.byTooltip(s.newTransaction));
     await pumpUntil(tester, find.byType(TransactionEditor));
+
+    // Hammering the keypad with huge numbers must neither crash nor go past
+    // the maximum amount; the app says why the key did nothing.
+    Future<void> press(String key, [int times = 1]) async {
+      for (var i = 0; i < times; i++) {
+        await tester.tap(find.byKey(ValueKey('keypad-$key')));
+        await tester.pump();
+      }
+    }
+
+    await press('9', 12);
+    expect(find.textContaining('The maximum amount is'), findsOneWidget);
+    for (var i = 0; i < 6; i++) {
+      await press(Calculator.times);
+      await press('9', 10);
+    }
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('999,999,999'), findsWidgets);
+    await press('⌫', Calculator.maxLength + 2);
+    expect(find.textContaining('The maximum amount is'), findsNothing);
+
     for (final key in ['1', '2', '5']) {
       await tester.tap(find.byKey(ValueKey('keypad-$key')));
       await tester.pump();

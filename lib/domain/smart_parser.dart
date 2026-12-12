@@ -1,8 +1,9 @@
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/data/models/enums.dart';
-import 'package:personal_expense_tracker/domain/analytics.dart';
-import 'package:personal_expense_tracker/domain/text_utils.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/data/models/enums.dart';
+import 'package:masroofy/domain/analytics.dart';
+import 'package:masroofy/domain/money.dart';
+import 'package:masroofy/domain/text_utils.dart';
 
 class SmartEntry extends Equatable {
   const SmartEntry({
@@ -114,6 +115,7 @@ abstract final class SmartParser {
       amount = TextUtils.parseNumber(match.group(0)!);
       final multiplier = _multiplierAt(text.substring(match.end).trimLeft());
       if (amount != null && multiplier != null) amount *= multiplier;
+      if (amount != null && !Money.isValid(amount)) amount = null;
     } else {
       for (final e in _wordNumbers.entries) {
         if (TextUtils.containsWord(text, e.key)) {

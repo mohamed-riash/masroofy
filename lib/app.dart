@@ -1,21 +1,21 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:personal_expense_tracker/core/theme/app_theme.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/data/repositories/auth_repository.dart';
-import 'package:personal_expense_tracker/data/repositories/finance_repository.dart';
-import 'package:personal_expense_tracker/data/repositories/rates_repository.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_cubit.dart';
-import 'package:personal_expense_tracker/logic/rates/rates_cubit.dart';
-import 'package:personal_expense_tracker/logic/settings/settings_cubit.dart';
-import 'package:personal_expense_tracker/services/notification_service.dart';
-import 'package:personal_expense_tracker/ui/auth/auth_screen.dart';
-import 'package:personal_expense_tracker/ui/auth/onboarding_screen.dart';
-import 'package:personal_expense_tracker/ui/common/app_logo.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
-import 'package:personal_expense_tracker/ui/shell/app_shell.dart';
-import 'package:personal_expense_tracker/ui/shell/lock_gate.dart';
+import 'package:masroofy/core/theme/app_theme.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/data/repositories/auth_repository.dart';
+import 'package:masroofy/data/repositories/finance_repository.dart';
+import 'package:masroofy/data/repositories/rates_repository.dart';
+import 'package:masroofy/logic/finance/finance_cubit.dart';
+import 'package:masroofy/logic/rates/rates_cubit.dart';
+import 'package:masroofy/logic/settings/settings_cubit.dart';
+import 'package:masroofy/services/notification_service.dart';
+import 'package:masroofy/ui/auth/auth_screen.dart';
+import 'package:masroofy/ui/auth/onboarding_screen.dart';
+import 'package:masroofy/ui/common/app_logo.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
+import 'package:masroofy/ui/shell/app_shell.dart';
+import 'package:masroofy/ui/shell/lock_gate.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MasroofyApp extends StatelessWidget {

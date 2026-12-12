@@ -1,4 +1,4 @@
-import 'package:personal_expense_tracker/core/ui.dart';
+import 'package:masroofy/core/ui.dart';
 
 /// Icons that users can pick for categories, wallets and goals.
 ///

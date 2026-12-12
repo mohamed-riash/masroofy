@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
+import 'package:masroofy/core/ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsState extends Equatable {

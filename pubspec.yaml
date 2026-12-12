@@ -1,8 +1,8 @@
-name: personal_expense_tracker
+name: masroofy
 description: "Masroofy (مصروفي) — a smart, bilingual personal finance app for Egypt and the Arab world."
 publish_to: "none"
 
-version: 2.1.0+3
+version: 2.1.1+4
 
 environment:
   sdk: ^3.10.0
@@ -46,7 +46,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
-  flutter_native_splash: ^2.4.0
+  flutter_native_splash: ^2.4.8
   integration_test:
     sdk: flutter
 
