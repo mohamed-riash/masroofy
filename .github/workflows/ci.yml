@@ -34,6 +34,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      # Caches Gradle's downloads between runs: without it every build
+      # fetches ~1 GB from Maven Central, which sometimes answers 429.
+      - uses: gradle/actions/setup-gradle@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -44,9 +47,6 @@ jobs:
 
   ios:
     name: iOS build (no signing)
-    # macOS minutes are expensive on private repos: run after merging to
-    # main, or on demand from the Actions tab.
-    if: github.event_name != 'pull_request'
     runs-on: macos-latest
     needs: test
     steps:
