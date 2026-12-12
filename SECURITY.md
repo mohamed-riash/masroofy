@@ -5,7 +5,7 @@
 Please **do not open a public issue** for security problems.
 
 Report them privately through
-[GitHub security advisories](https://github.com/mohamed-riash/personal_expense_tracker/security/advisories/new).
+[GitHub security advisories](https://github.com/mohamed-riash/masroofy/security/advisories/new).
 Include the steps to reproduce and the app version. You should get a reply
 within a few days.
 

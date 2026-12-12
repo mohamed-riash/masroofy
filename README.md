@@ -9,8 +9,8 @@
 Track cash, cards and e-wallets, جمعيات and debts, budgets and savings goals,
 and see where your money actually goes.
 
-[![CI](https://github.com/mohamed-riash/personal_expense_tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/mohamed-riash/personal_expense_tracker/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/mohamed-riash/personal_expense_tracker?label=release&color=0F766E)](https://github.com/mohamed-riash/personal_expense_tracker/releases/latest)
+[![CI](https://github.com/mohamed-riash/masroofy/actions/workflows/ci.yml/badge.svg)](https://github.com/mohamed-riash/masroofy/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/mohamed-riash/masroofy?label=release&color=0F766E)](https://github.com/mohamed-riash/masroofy/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-0F766E)
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter)
 [![License](https://img.shields.io/badge/license-proprietary-lightgrey)](LICENSE)
@@ -153,7 +153,7 @@ Copyright © 2026 Mohamed Fayez. **All rights reserved.**
 
 The source is public for viewing only; it may not be used, copied, modified or redistributed
 without written permission. The app itself is free for personal use from the
-[official releases](https://github.com/mohamed-riash/personal_expense_tracker/releases).
+[official releases](https://github.com/mohamed-riash/masroofy/releases).
 See [LICENSE](LICENSE).
 
 The [Cairo](https://fonts.google.com/specimen/Cairo) typeface is licensed under the SIL Open Font License 1.1.
