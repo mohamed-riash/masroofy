@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.1.1 — Safer amounts
+
+### Fixed
+- Typing very large numbers could crash the app: the keypad let a result
+  grow to Infinity, which broke formatting and charts. Amounts are now
+  limited to 999,999,999 everywhere (keypad, amount fields, converter,
+  smart add, bank SMS), and the app explains the limit instead of ignoring
+  the key.
+- Long calculator expressions shrink to fit instead of overflowing.
+- Numbers that Firestore stored as Infinity / NaN are read as 0 instead of
+  crashing the screens that show them.
+
+### Changed
+- Everything is now named Masroofy: the Dart package, the desktop and web
+  builds, and the download page at https://masroofyapp.web.app (the old
+  address redirects there).
+
 ## 2.1.0 — Release readiness
 
 ### New
@@ -7,7 +24,7 @@
 - Firebase Crashlytics (release builds only) with handled-error reporting.
 - End-to-end integration tests against the Firebase Local Emulator Suite.
 - CI builds the Android release and the iOS app (no signing).
-- Download page at https://expense-tracker-app-7140e.web.app, with the APK on GitHub Releases (`tool/release.ps1`).
+- Download page at https://masroofyapp.web.app, with the APK on GitHub Releases (`tool/release.ps1`).
 
 ### Changed
 - Package / bundle id is now `com.masroofy.app` (new Firebase Android & iOS apps). Install it fresh; it does not replace the old `com.example…` build.

@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/data/repositories/finance_repository.dart';
-import 'package:personal_expense_tracker/domain/analytics.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_state.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/data/repositories/finance_repository.dart';
+import 'package:masroofy/domain/analytics.dart';
+import 'package:masroofy/logic/finance/finance_state.dart';
 
 /// A budget that crossed a warning threshold because of a new expense.
 class BudgetAlert {

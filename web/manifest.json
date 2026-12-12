@@ -1,11 +1,11 @@
 {
-    "name": "personal_expense_tracker",
-    "short_name": "personal_expense_tracker",
+    "name": "مصروفي · Masroofy",
+    "short_name": "Masroofy",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Bilingual personal finance app for Egypt and the Arab world.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

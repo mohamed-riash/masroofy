@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_cubit.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_state.dart';
-import 'package:personal_expense_tracker/logic/rates/rates_cubit.dart';
-import 'package:personal_expense_tracker/services/notification_service.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
-import 'package:personal_expense_tracker/ui/home/home_screen.dart';
-import 'package:personal_expense_tracker/ui/more/more_screen.dart';
-import 'package:personal_expense_tracker/ui/stats/stats_screen.dart';
-import 'package:personal_expense_tracker/ui/transactions/transaction_editor.dart';
-import 'package:personal_expense_tracker/ui/transactions/transactions_screen.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/logic/finance/finance_cubit.dart';
+import 'package:masroofy/logic/finance/finance_state.dart';
+import 'package:masroofy/logic/rates/rates_cubit.dart';
+import 'package:masroofy/services/notification_service.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
+import 'package:masroofy/ui/home/home_screen.dart';
+import 'package:masroofy/ui/more/more_screen.dart';
+import 'package:masroofy/ui/stats/stats_screen.dart';
+import 'package:masroofy/ui/transactions/transaction_editor.dart';
+import 'package:masroofy/ui/transactions/transactions_screen.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});

@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
-import 'package:personal_expense_tracker/core/l10n/strings.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/domain/analytics.dart';
+import 'package:masroofy/core/l10n/strings.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/domain/analytics.dart';
 
 class CurrencyInfo {
   const CurrencyInfo(this.code, this.symbolAr, this.symbolEn);
@@ -50,7 +50,7 @@ class Formatter {
   String get symbol => s.isArabic ? currency.symbolAr : currency.symbolEn;
 
   String number(double v, {bool whole = false}) =>
-      (whole ? _whole : _number).format(v);
+      v.isFinite ? (whole ? _whole : _number).format(v) : '—';
 
   /// "1,250.5 ج.م" / "EGP 1,250.5". [signed] adds +/−.
   String money(
@@ -60,6 +60,7 @@ class Formatter {
     bool ignoreHidden = false,
   }) {
     if (hideAmounts && !ignoreHidden) return hidden;
+    if (!value.isFinite) return '—';
     final abs = value.abs();
     final n = (whole || abs >= 100000) ? _whole.format(abs) : _number.format(abs);
     final sign = !signed
@@ -73,11 +74,13 @@ class Formatter {
   /// Short form for charts: 1.2K / 3.4M.
   String compact(double value) {
     if (hideAmounts) return hidden;
+    if (!value.isFinite) return '—';
     final f = NumberFormat.compact(locale: 'en');
     return f.format(value);
   }
 
-  String percent(double ratio) => '${(ratio * 100).round()}%';
+  String percent(double ratio) =>
+      ratio.isFinite ? '${(ratio * 100).round()}%' : '—';
 
   String _fmt(String pattern, DateTime d) =>
       Analytics.normalizeDigits(DateFormat(pattern, _locale).format(d));

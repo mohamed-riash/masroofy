@@ -1,7 +1,7 @@
-import 'package:personal_expense_tracker/core/l10n/strings.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/core/utils/formatters.dart';
-import 'package:personal_expense_tracker/logic/settings/settings_cubit.dart';
+import 'package:masroofy/core/l10n/strings.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/core/utils/formatters.dart';
+import 'package:masroofy/logic/settings/settings_cubit.dart';
 
 /// Exposes strings, formatter and settings to the widget tree.
 ///

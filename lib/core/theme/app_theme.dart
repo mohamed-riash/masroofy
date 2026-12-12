@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
 
 abstract final class AppTheme {
   static const String fontFamily = 'Cairo';

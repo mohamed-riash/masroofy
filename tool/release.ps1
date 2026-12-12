@@ -3,7 +3,7 @@
 #   2. creates the GitHub release v<version> on the pushed HEAD commit, with
 #      the CHANGELOG section as notes and the APK attached as masroofy.apk,
 #   3. deploys the download page in download/ to Firebase Hosting:
-#      https://expense-tracker-app-7140e.web.app
+#      https://masroofyapp.web.app
 #
 #   powershell -File tool/release.ps1              # everything
 #   powershell -File tool/release.ps1 -SkipBuild   # reuse the last APK
@@ -118,4 +118,4 @@ $html = $html.
 
 firebase deploy --only hosting
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-Write-Host "Masroofy $version ($sizeMb MB) is live: https://expense-tracker-app-7140e.web.app"
+Write-Host "Masroofy $version ($sizeMb MB) is live: https://masroofyapp.web.app"

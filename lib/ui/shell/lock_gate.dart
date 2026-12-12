@@ -1,8 +1,8 @@
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/services/biometric_service.dart';
-import 'package:personal_expense_tracker/ui/common/app_logo.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/services/biometric_service.dart';
+import 'package:masroofy/ui/common/app_logo.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
 
 /// Covers the app with a lock screen when biometric lock is on: at launch
 /// and after the app spent more than [_relockAfter] in the background.

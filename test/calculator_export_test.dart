@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:personal_expense_tracker/core/l10n/strings.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/domain/calculator.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_state.dart';
-import 'package:personal_expense_tracker/services/export_service.dart';
+import 'package:masroofy/core/l10n/strings.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/domain/calculator.dart';
+import 'package:masroofy/logic/finance/finance_state.dart';
+import 'package:masroofy/services/export_service.dart';
 
 String type(String keys) {
   var expr = '';

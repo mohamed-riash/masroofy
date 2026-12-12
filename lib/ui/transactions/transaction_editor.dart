@@ -1,15 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/data/defaults/default_categories.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/domain/calculator.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_cubit.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
-import 'package:personal_expense_tracker/ui/common/form_widgets.dart';
-import 'package:personal_expense_tracker/ui/common/widgets.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/data/defaults/default_categories.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/domain/calculator.dart';
+import 'package:masroofy/domain/money.dart';
+import 'package:masroofy/logic/finance/finance_cubit.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
+import 'package:masroofy/ui/common/form_widgets.dart';
+import 'package:masroofy/ui/common/widgets.dart';
 
 /// Full-screen add / edit transaction with a calculator keypad.
 class TransactionEditor extends StatefulWidget {
@@ -62,6 +65,11 @@ class _TransactionEditorState extends State<TransactionEditor> {
   late final TxSource _source;
   final _noteFocus = FocusNode();
 
+  /// Set while the "maximum amount" hint is showing under the amount. Shown
+  /// in place rather than as a snackbar, which would cover the save key.
+  bool _limitHit = false;
+  Timer? _limitTimer;
+
   @override
   void initState() {
     super.initState();
@@ -85,6 +93,7 @@ class _TransactionEditorState extends State<TransactionEditor> {
 
   @override
   void dispose() {
+    _limitTimer?.cancel();
     _note.dispose();
     _noteFocus.dispose();
     super.dispose();
@@ -99,8 +108,20 @@ class _TransactionEditorState extends State<TransactionEditor> {
       };
 
   void _press(String key) {
+    if (Calculator.exceedsLimit(_expr, key)) {
+      HapticFeedback.heavyImpact();
+      _limitTimer?.cancel();
+      _limitTimer = Timer(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _limitHit = false);
+      });
+      setState(() => _limitHit = true);
+      return;
+    }
     HapticFeedback.selectionClick();
-    setState(() => _expr = Calculator.press(_expr, key));
+    setState(() {
+      _expr = Calculator.press(_expr, key);
+      if (key == '⌫') _limitHit = false;
+    });
   }
 
   void _setType(TxType type) {
@@ -245,7 +266,15 @@ class _TransactionEditorState extends State<TransactionEditor> {
               ),
             ),
           ),
-          _AmountDisplay(expr: _expr, amount: _amount, color: color),
+          _AmountDisplay(
+            expr: _expr,
+            amount: _amount,
+            color: color,
+            limitHint: _limitHit
+                ? context.s.amountTooLarge(
+                    context.fmt.money(Money.max, ignoreHidden: true))
+                : null,
+          ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -350,11 +379,15 @@ class _AmountDisplay extends StatelessWidget {
     required this.expr,
     required this.amount,
     required this.color,
+    this.limitHint,
   });
 
   final String expr;
   final double? amount;
   final Color color;
+
+  /// Shown under the amount when a key was refused for exceeding the limit.
+  final String? limitHint;
 
   @override
   Widget build(BuildContext context) {
@@ -364,14 +397,29 @@ class _AmountDisplay extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
       child: Column(
         children: [
+          // The expression line doubles as the place for the limit hint, so
+          // the layout never jumps.
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 150),
-            child: Text(
-              showExpr ? expr : ' ',
-              key: ValueKey(showExpr ? expr : ''),
-              textDirection: TextDirection.ltr,
-              style: context.text.titleMedium
-                  ?.copyWith(color: context.colors.onSurfaceVariant),
+            child: FittedBox(
+              key: ValueKey(limitHint ?? (showExpr ? expr : '')),
+              fit: BoxFit.scaleDown,
+              child: limitHint != null
+                  ? Text(
+                      limitHint!,
+                      maxLines: 1,
+                      style: context.text.titleMedium?.copyWith(
+                        color: context.colors.error,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    )
+                  : Text(
+                      showExpr ? expr : ' ',
+                      textDirection: TextDirection.ltr,
+                      maxLines: 1,
+                      style: context.text.titleMedium
+                          ?.copyWith(color: context.colors.onSurfaceVariant),
+                    ),
             ),
           ),
           FittedBox(

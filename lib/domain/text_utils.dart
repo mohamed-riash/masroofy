@@ -1,4 +1,4 @@
-import 'package:personal_expense_tracker/domain/analytics.dart';
+import 'package:masroofy/domain/analytics.dart';
 
 /// Text helpers shared by the smart-entry and SMS parsers.
 abstract final class TextUtils {
@@ -22,8 +22,12 @@ abstract final class TextUtils {
   static final RegExp number =
       RegExp(r'(?<![\d.])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?![\d])');
 
-  static double? parseNumber(String raw) =>
-      double.tryParse(raw.replaceAll(',', ''));
+  /// Null for unparsable input and for digit strings so long they do not
+  /// fit a double (e.g. 400 nines).
+  static double? parseNumber(String raw) {
+    final v = double.tryParse(raw.replaceAll(',', ''));
+    return v == null || !v.isFinite ? null : v;
+  }
 
   /// Whether [text] contains [keyword] as a whole word / phrase.
   /// Arabic words may carry the prefixes و / ب / ل / ف / ال.

@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/theme/app_icons.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/theme/app_icons.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
 
 /// Rounded tinted square with an icon — used for categories, wallets, etc.
 class IconBadge extends StatelessWidget {
