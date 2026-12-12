@@ -1,5 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:personal_expense_tracker/app.dart';
+import 'package:personal_expense_tracker/core/theme/app_colors.dart';
 import 'package:personal_expense_tracker/core/ui.dart';
 import 'package:personal_expense_tracker/core/utils/formatters.dart';
 import 'package:personal_expense_tracker/data/repositories/auth_repository.dart';
@@ -12,6 +14,7 @@ import 'package:personal_expense_tracker/ui/common/app_logo.dart';
 import 'package:personal_expense_tracker/ui/common/app_scope.dart';
 import 'package:personal_expense_tracker/ui/common/widgets.dart';
 import 'package:personal_expense_tracker/ui/planning/categories_screen.dart';
+import 'package:personal_expense_tracker/ui/settings/account_screen.dart';
 
 const String kAppVersion = '2.0.0';
 
@@ -23,7 +26,7 @@ class SettingsScreen extends StatelessWidget {
     final s = context.s;
     final settings = context.settings;
     final cubit = context.read<SettingsCubit>();
-    final user = context.read<AuthRepository>().currentUser;
+    final auth = context.read<AuthRepository>();
 
     Future<void> toggleReminder(bool value, void Function(bool) apply) async {
       if (value) {
@@ -173,16 +176,29 @@ class SettingsScreen extends StatelessWidget {
           ]),
           SectionHeader(s.account),
           _Group(children: [
-            if (user != null)
-              ListTile(
-                leading: const Icon(Icons.person_rounded),
-                title: Text(user.displayName?.isNotEmpty == true
-                    ? user.displayName!
-                    : (user.email ?? '')),
-                subtitle: user.displayName?.isNotEmpty == true && user.email != null
-                    ? Text(user.email!)
-                    : null,
-              ),
+            StreamBuilder<User?>(
+              stream: auth.userChanges(),
+              initialData: auth.currentUser,
+              builder: (context, snap) {
+                final user = snap.data;
+                if (user == null) return const SizedBox.shrink();
+                final name = user.displayName?.trim() ?? '';
+                return ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: AppColors.gold,
+                    foregroundColor: AppColors.primaryDark,
+                    child: Text(initialsFor(name, user.email),
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
+                  ),
+                  title: Text(name.isEmpty ? (user.email ?? '') : name),
+                  subtitle: Text(s.accountSettings),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const AccountScreen()),
+                  ),
+                );
+              },
+            ),
             ListTile(
               leading: Icon(Icons.logout_rounded, color: context.colors.error),
               title: Text(s.logout,

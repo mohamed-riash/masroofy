@@ -1,5 +1,8 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:personal_expense_tracker/core/theme/app_colors.dart';
 import 'package:personal_expense_tracker/core/ui.dart';
+import 'package:personal_expense_tracker/data/repositories/auth_repository.dart';
 import 'package:personal_expense_tracker/ui/common/app_scope.dart';
 import 'package:personal_expense_tracker/ui/common/widgets.dart';
 import 'package:personal_expense_tracker/ui/planning/budgets_screen.dart';
@@ -10,6 +13,7 @@ import 'package:personal_expense_tracker/ui/planning/goals_screen.dart';
 import 'package:personal_expense_tracker/ui/planning/subscriptions_screen.dart';
 import 'package:personal_expense_tracker/ui/planning/wallets_screen.dart';
 import 'package:personal_expense_tracker/ui/rates/rates_screen.dart';
+import 'package:personal_expense_tracker/ui/settings/account_screen.dart';
 import 'package:personal_expense_tracker/ui/settings/settings_screen.dart';
 import 'package:personal_expense_tracker/ui/transactions/smart_add_sheet.dart';
 
@@ -40,6 +44,7 @@ class MoreScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
             child: Text(s.more, style: context.text.headlineSmall),
           ),
+          _ProfileCard(onTap: () => _go(context, const AccountScreen())),
           SectionHeader(s.planning),
           GridView.count(
             crossAxisCount: 3,
@@ -155,6 +160,73 @@ class _Row extends StatelessWidget {
               style: context.text.bodySmall
                   ?.copyWith(color: context.colors.onSurfaceVariant)),
       trailing: const Icon(Icons.chevron_right_rounded),
+    );
+  }
+}
+
+class _ProfileCard extends StatelessWidget {
+  const _ProfileCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = context.read<AuthRepository>();
+    return StreamBuilder<User?>(
+      stream: auth.userChanges(),
+      initialData: auth.currentUser,
+      builder: (context, snap) {
+        final user = snap.data;
+        if (user == null) return const SizedBox.shrink();
+        final name = user.displayName?.trim() ?? '';
+        return Pressable(
+          onTap: onTap,
+          child: AppCard(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 26,
+                  backgroundColor: AppColors.gold,
+                  foregroundColor: AppColors.primaryDark,
+                  child: Text(
+                    initialsFor(name, user.email),
+                    style: context.text.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name.isEmpty ? (user.email ?? '') : name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      Text(
+                        context.s.accountSettings,
+                        style: context.text.bodySmall?.copyWith(
+                            color: context.colors.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+                if (!user.emailVerified)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 6),
+                    child: Icon(Icons.error_outline_rounded,
+                        color: context.colors.warning, size: 20),
+                  ),
+                const Icon(Icons.chevron_right_rounded),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
