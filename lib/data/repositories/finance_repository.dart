@@ -36,7 +36,37 @@ class FinanceRepository {
   static const gameyasCol = 'gameyas';
   static const subscriptionsCol = 'subscriptions';
 
+  static const allCollections = [
+    transactionsCol,
+    walletsCol,
+    categoriesCol,
+    budgetsCol,
+    goalsCol,
+    debtsCol,
+    gameyasCol,
+    subscriptionsCol,
+  ];
+
   String newId(String collection) => _col(collection).doc().id;
+
+  /// Permanently deletes everything stored for this user. Unlike other
+  /// writes this is awaited and reads from the server, so nothing that only
+  /// exists remotely is left behind; it needs a connection.
+  Future<void> deleteAllData() async {
+    for (final name in allCollections) {
+      final snap =
+          await _col(name).get(const GetOptions(source: Source.server));
+      // Firestore batches are capped at 500 writes.
+      for (var i = 0; i < snap.docs.length; i += 400) {
+        final batch = _db.batch();
+        for (final doc in snap.docs.skip(i).take(400)) {
+          batch.delete(doc.reference);
+        }
+        await batch.commit();
+      }
+    }
+    await _user.delete();
+  }
 
   void _fire(Future<void> future) {
     unawaited(future.catchError((Object e, StackTrace st) {
