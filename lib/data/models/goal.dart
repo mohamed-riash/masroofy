@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/core/utils/parse.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/core/utils/parse.dart';
 
 class Goal extends Equatable {
   const Goal({

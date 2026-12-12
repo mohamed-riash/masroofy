@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/data/models/models.dart';
 
 class PeriodSummary extends Equatable {
   const PeriodSummary({

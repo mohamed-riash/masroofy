@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/data/defaults/default_categories.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
+import 'package:masroofy/data/defaults/default_categories.dart';
+import 'package:masroofy/data/models/models.dart';
 
 class FinanceState extends Equatable {
   FinanceState({

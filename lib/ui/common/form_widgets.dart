@@ -1,22 +1,41 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/theme/app_icons.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/domain/analytics.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_cubit.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
-import 'package:personal_expense_tracker/ui/common/widgets.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/theme/app_icons.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/domain/analytics.dart';
+import 'package:masroofy/domain/money.dart';
+import 'package:masroofy/logic/finance/finance_cubit.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
+import 'package:masroofy/ui/common/widgets.dart';
 
-/// Parses user-typed money ("1,250.5", "١٢٥٠") or returns null.
+/// Parses user-typed money ("1,250.5", "١٢٥٠") or returns null, also for
+/// amounts beyond ±[Money.max].
 double? parseAmount(String raw) {
-  final cleaned = Analytics.normalizeDigits(raw).replaceAll(',', '').trim();
-  if (cleaned.isEmpty) return null;
-  final v = double.tryParse(cleaned);
-  if (v == null || v.isNaN || v.isInfinite) return null;
-  return v;
+  final v = _parseRaw(raw);
+  return v == null || !Money.isValid(v) ? null : v;
 }
+
+double? _parseRaw(String raw) {
+  final cleaned = Analytics.normalizeDigits(raw)
+      .replaceAll(RegExp('[,٬]'), '')
+      .replaceAll('٫', '.')
+      .trim();
+  if (cleaned.isEmpty) return null;
+  return double.tryParse(cleaned);
+}
+
+/// Input formatters for amount fields: digits (Latin, Arabic, Persian),
+/// separators, and at most 9 digits before the decimal point (see [Money]).
+final List<TextInputFormatter> amountInputFormatters = [
+  FilteringTextInputFormatter.allow(RegExp(r'[0-9٠-٩۰-۹.,٫٬]')),
+  LengthLimitingTextInputFormatter(16),
+  TextInputFormatter.withFunction((oldValue, newValue) {
+    final v = _parseRaw(newValue.text);
+    return v != null && !Money.isValid(v) ? oldValue : newValue;
+  }),
+];
 
 /// Shows editable amounts without trailing ".0".
 String amountToText(double v) =>
@@ -45,9 +64,7 @@ class AmountField extends StatelessWidget {
       controller: controller,
       autofocus: autofocus,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(r'[0-9٠-٩۰-۹.,٫٬]')),
-      ],
+      inputFormatters: amountInputFormatters,
       textInputAction: TextInputAction.next,
       style: context.text.titleMedium,
       decoration: InputDecoration(
@@ -57,6 +74,10 @@ class AmountField extends StatelessWidget {
       ),
       validator: (v) {
         if (optional && (v == null || v.trim().isEmpty)) return null;
+        final raw = _parseRaw(v ?? '');
+        if (raw != null && !Money.isValid(raw)) {
+          return s.amountTooLarge(context.fmt.money(Money.max, ignoreHidden: true));
+        }
         final a = parseAmount(v ?? '');
         if (a == null || a < 0 || (!allowZero && a == 0)) {
           return s.invalidAmount;

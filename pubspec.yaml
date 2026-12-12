@@ -1,8 +1,8 @@
-name: personal_expense_tracker
+name: masroofy
 description: "Masroofy (مصروفي) — a smart, bilingual personal finance app for Egypt and the Arab world."
 publish_to: "none"
 
-version: 2.1.0+3
+version: 2.1.1+4
 
 environment:
   sdk: ^3.10.0

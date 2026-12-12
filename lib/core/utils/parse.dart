@@ -2,14 +2,21 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 /// Lenient readers for Firestore / JSON values. Old documents stored numbers
 /// as int or double and dates as ISO strings, newer ones may use Timestamps.
+///
+/// Non-finite numbers (Infinity / NaN, which Firestore can store) read as
+/// [fallback]: they would crash formatting, charts and `toInt()`.
 double readDouble(Object? value, [double fallback = 0]) {
-  if (value is num) return value.toDouble();
-  if (value is String) return double.tryParse(value) ?? fallback;
-  return fallback;
+  final v = switch (value) {
+    num n => n.toDouble(),
+    String s => double.tryParse(s),
+    _ => null,
+  };
+  return v == null || !v.isFinite ? fallback : v;
 }
 
 int readInt(Object? value, [int fallback = 0]) {
-  if (value is num) return value.toInt();
+  if (value is int) return value;
+  if (value is num) return value.isFinite ? value.toInt() : fallback;
   if (value is String) return int.tryParse(value) ?? fallback;
   return fallback;
 }

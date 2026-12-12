@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:personal_expense_tracker/core/theme/app_theme.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/logic/settings/settings_cubit.dart';
-import 'package:personal_expense_tracker/ui/auth/onboarding_screen.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
+import 'package:masroofy/core/theme/app_theme.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/logic/settings/settings_cubit.dart';
+import 'package:masroofy/ui/auth/onboarding_screen.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<SettingsCubit> pumpOnboarding(WidgetTester tester) async {

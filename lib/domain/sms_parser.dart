@@ -1,8 +1,9 @@
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/data/models/enums.dart';
-import 'package:personal_expense_tracker/domain/analytics.dart';
-import 'package:personal_expense_tracker/domain/smart_parser.dart';
-import 'package:personal_expense_tracker/domain/text_utils.dart';
+import 'package:masroofy/data/models/enums.dart';
+import 'package:masroofy/domain/analytics.dart';
+import 'package:masroofy/domain/money.dart';
+import 'package:masroofy/domain/smart_parser.dart';
+import 'package:masroofy/domain/text_utils.dart';
 
 class SmsParseResult extends Equatable {
   const SmsParseResult({
@@ -72,7 +73,7 @@ abstract final class SmsParser {
 
     double? amount = spend.isNotEmpty ? spend.first.value : null;
     amount ??= _amountAfterMarker(raw);
-    if (amount == null || amount <= 0) return null;
+    if (amount == null || amount <= 0 || !Money.isValid(amount)) return null;
 
     final incomeIdx = _firstIndex(lower, _incomeKeys);
     final expenseIdx = _firstIndex(lower, _expenseKeys);

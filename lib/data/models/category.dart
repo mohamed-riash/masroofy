@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/core/utils/parse.dart';
-import 'package:personal_expense_tracker/data/models/enums.dart';
+import 'package:masroofy/core/utils/parse.dart';
+import 'package:masroofy/data/models/enums.dart';
 
 class TxCategory extends Equatable {
   const TxCategory({

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/domain/analytics.dart';
-import 'package:personal_expense_tracker/domain/insights.dart';
-import 'package:personal_expense_tracker/domain/subscription_scheduler.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/domain/analytics.dart';
+import 'package:masroofy/domain/insights.dart';
+import 'package:masroofy/domain/subscription_scheduler.dart';
 
 Txn tx(
   double amount,

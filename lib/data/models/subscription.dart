@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/core/utils/parse.dart';
-import 'package:personal_expense_tracker/data/defaults/default_categories.dart';
-import 'package:personal_expense_tracker/data/models/enums.dart';
-import 'package:personal_expense_tracker/data/models/transaction.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/core/utils/parse.dart';
+import 'package:masroofy/data/defaults/default_categories.dart';
+import 'package:masroofy/data/models/enums.dart';
+import 'package:masroofy/data/models/transaction.dart';
 
 /// A recurring payment that is recorded automatically when it falls due.
 class Subscription extends Equatable {

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
 
 /// Masroofy mark: a wallet with a gold coin, on the brand gradient.
 /// Mirrors the launcher icon (see tool/generate_icon.py).

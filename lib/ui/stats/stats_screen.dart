@@ -2,15 +2,15 @@ import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:personal_expense_tracker/core/theme/app_colors.dart';
-import 'package:personal_expense_tracker/core/ui.dart';
-import 'package:personal_expense_tracker/core/utils/dates.dart';
-import 'package:personal_expense_tracker/data/models/models.dart';
-import 'package:personal_expense_tracker/domain/analytics.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_cubit.dart';
-import 'package:personal_expense_tracker/logic/finance/finance_state.dart';
-import 'package:personal_expense_tracker/ui/common/app_scope.dart';
-import 'package:personal_expense_tracker/ui/common/widgets.dart';
+import 'package:masroofy/core/theme/app_colors.dart';
+import 'package:masroofy/core/ui.dart';
+import 'package:masroofy/core/utils/dates.dart';
+import 'package:masroofy/data/models/models.dart';
+import 'package:masroofy/domain/analytics.dart';
+import 'package:masroofy/logic/finance/finance_cubit.dart';
+import 'package:masroofy/logic/finance/finance_state.dart';
+import 'package:masroofy/ui/common/app_scope.dart';
+import 'package:masroofy/ui/common/widgets.dart';
 
 class StatsScreen extends StatefulWidget {
   const StatsScreen({super.key});
