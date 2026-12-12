@@ -1,50 +1,25 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'firebase_options.dart';
-import 'business_logic/cubit/expense_cubit.dart';
-import 'presentation/screens/auth_screen.dart';
-import 'presentation/screens/home_screen.dart';
-import 'data/web_services/subscription_service.dart';
+import 'package:flutter/widgets.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:personal_expense_tracker/app.dart';
+import 'package:personal_expense_tracker/firebase_options.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  // Offline-first: keep every document cached on the device so the app works
+  // without a connection and syncs when it comes back.
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
 
-  await SubscriptionService.checkSubscriptionsOnStartup();
+  await initializeDateFormatting();
+  final prefs = await SharedPreferences.getInstance();
 
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ExpenseCubit(),
-      child: MaterialApp(
-        title: 'ExpenseTracker',
-        debugShowCheckedModeBanner: false,
-        home: StreamBuilder<User?>(
-          stream: FirebaseAuth.instance.authStateChanges(),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Scaffold(
-                body: Center(child: CircularProgressIndicator()),
-              );
-            }
-            if (snapshot.hasData && snapshot.data != null) {
-              return const HomeScreen();
-            }
-            return const AuthScreen();
-          },
-        ),
-      ),
-    );
-  }
+  runApp(MasroofyApp(prefs: prefs));
 }
