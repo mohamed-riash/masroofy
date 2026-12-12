@@ -16,7 +16,9 @@ import 'package:personal_expense_tracker/ui/common/widgets.dart';
 import 'package:personal_expense_tracker/ui/planning/categories_screen.dart';
 import 'package:personal_expense_tracker/ui/settings/account_screen.dart';
 
-const String kAppVersion = '2.0.0';
+/// Shown in Settings; must match `version:` in pubspec.yaml
+/// (test/app_version_test.dart checks it).
+const String kAppVersion = '2.1.0';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

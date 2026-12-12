@@ -39,6 +39,27 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // `flutter build apk --target-platform android-arm64` only adds the
+        // Flutter engine for arm64, but plugins still ship their own .so for
+        // every ABI. Android then installs the APK on a 32-bit phone and it
+        // crashes at launch, so drop the other ABIs' libraries: such phones
+        // refuse the APK up front instead. (The Flutter plugin resets
+        // ndk.abiFilters itself, hence packaging excludes.)
+        val targetPlatforms = project.findProperty("target-platform") as String?
+        if (targetPlatforms != null) {
+            val abiOf = mapOf(
+                "android-arm" to "armeabi-v7a",
+                "android-arm64" to "arm64-v8a",
+                "android-x64" to "x86_64",
+            )
+            val wanted = targetPlatforms.split(",").mapNotNull { abiOf[it.trim()] }
+            if (wanted.isNotEmpty()) {
+                (abiOf.values + "x86" - wanted.toSet()).forEach {
+                    packaging.jniLibs.excludes += "lib/$it/**"
+                }
+            }
+        }
     }
 
     signingConfigs {
