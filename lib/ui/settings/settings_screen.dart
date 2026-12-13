@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:masroofy/app.dart';
+import 'package:masroofy/core/developer.dart';
 import 'package:masroofy/core/theme/app_colors.dart';
 import 'package:masroofy/core/ui.dart';
 import 'package:masroofy/core/utils/formatters.dart';
@@ -15,6 +16,7 @@ import 'package:masroofy/ui/common/app_scope.dart';
 import 'package:masroofy/ui/common/widgets.dart';
 import 'package:masroofy/ui/planning/categories_screen.dart';
 import 'package:masroofy/ui/settings/account_screen.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Shown in Settings; must match `version:` in pubspec.yaml
 /// (test/app_version_test.dart checks it).
@@ -226,12 +228,50 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
           ]),
+          SectionHeader(s.developer),
+          _Group(children: [
+            _LinkTile(
+                icon: Icons.language_rounded,
+                title: s.portfolio,
+                subtitle: 'mohamed-portfolio-v10.vercel.app',
+                url: Developer.portfolio),
+            const _LinkTile(
+                icon: Icons.code_rounded,
+                title: 'GitHub',
+                subtitle: 'mohamed-riash',
+                url: Developer.github),
+            const _LinkTile(
+                icon: Icons.work_outline_rounded,
+                title: 'LinkedIn',
+                subtitle: 'mo7med-fayez',
+                url: Developer.linkedin),
+            const _LinkTile(
+                icon: Icons.facebook_rounded,
+                title: 'Facebook',
+                subtitle: 'Mohamed Fayez',
+                url: Developer.facebook),
+            const _LinkTile(
+                icon: Icons.camera_alt_outlined,
+                title: 'Instagram',
+                subtitle: '@8_mx7',
+                url: Developer.instagram),
+            const _LinkTile(
+                icon: Icons.tiktok_rounded,
+                title: 'TikTok',
+                subtitle: '@mfs_f51',
+                url: Developer.tiktok),
+            _LinkTile(
+                icon: Icons.mail_outline_rounded,
+                title: s.emailMe,
+                subtitle: Developer.email,
+                url: 'mailto:${Developer.email}?subject=${Uri.encodeComponent(s.appName)}'),
+          ]),
           const SizedBox(height: 28),
           const Center(child: AppLogo(size: 56)),
           const SizedBox(height: 8),
           Text('${s.appName} · ${s.version(kAppVersion)}',
               textAlign: TextAlign.center, style: context.text.labelLarge),
-          Text(s.madeWithLove,
+          Text(s.developedBy,
               textAlign: TextAlign.center,
               style: context.text.labelMedium
                   ?.copyWith(color: context.colors.onSurfaceVariant)),
@@ -277,6 +317,41 @@ class _Tile extends StatelessWidget {
       trailing: trailing ??
           (onTap == null ? null : const Icon(Icons.chevron_right_rounded)),
       onTap: onTap,
+    );
+  }
+}
+
+/// Opens [url] outside the app (browser, LinkedIn app, mail app).
+class _LinkTile extends StatelessWidget {
+  const _LinkTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.url,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final String url;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: Text(subtitle, textDirection: TextDirection.ltr),
+      trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+      onTap: () async {
+        var opened = false;
+        try {
+          opened = await launchUrl(Uri.parse(url),
+              mode: LaunchMode.externalApplication);
+        } catch (_) {}
+        if (!opened && context.mounted) {
+          context.toast(context.s.couldNotOpenLink, error: true);
+        }
+      },
     );
   }
 }
