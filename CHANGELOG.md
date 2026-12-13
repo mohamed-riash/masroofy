@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### New
+- Update notices: the app checks the download page for a newer version when
+  it opens, and shows what's new with a button to the download page. "Later"
+  hides that version for 3 days. Settings → About → Check for updates checks
+  on demand.
+- On Android a background check every ~12 hours sends a notification when a
+  new version is out, even if the app is closed. Tapping it opens the
+  download page.
+- `tool/release.ps1` publishes `version.json` next to the download page.
+  `-Required` makes the release mandatory: older builds show a dialog that
+  cannot be dismissed until they update.
+
+### Changed
+- Payment reminders now cover the next 3 cycles of each subscription and
+  gameya (up to 120 days ahead), so they keep coming even if the app is not
+  opened for a while.
+- Rescheduling reminders no longer clears notifications already on screen.
+- The Developer section in Settings keeps only the portfolio link.
+
 ## 2.1.2 — Meet the developer
 
 ### New

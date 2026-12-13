@@ -2,21 +2,24 @@
 #   1. builds the signed release APK (arm64),
 #   2. creates the GitHub release v<version> on the pushed HEAD commit, with
 #      the CHANGELOG section as notes and the APK attached as masroofy.apk,
-#   3. deploys the download page in download/ to Firebase Hosting:
+#   3. deploys the download page in download/ and version.json (which the
+#      app checks for updates) to Firebase Hosting:
 #      https://masroofyapp.web.app
 #
 #   powershell -File tool/release.ps1              # everything
 #   powershell -File tool/release.ps1 -SkipBuild   # reuse the last APK
 #   powershell -File tool/release.ps1 -PageOnly    # only redeploy the page
+#   powershell -File tool/release.ps1 -Required    # older builds must update
 #
-# Before running: bump `version:` in pubspec.yaml and kAppVersion, add a
+# Before running: bump `version:` in pubspec.yaml and kAppVersion
+# (lib/core/app_version.dart), add a
 # CHANGELOG entry, commit and push. Android installs an update over the old
 # app only when its versionCode is higher and it is signed with the same
 # upload key (android/key.properties).
 #
 # Needs: flutter, firebase CLI (logged in), git with GitHub credentials.
 
-param([switch]$SkipBuild, [switch]$PageOnly)
+param([switch]$SkipBuild, [switch]$PageOnly, [switch]$Required)
 
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
@@ -40,6 +43,13 @@ function Get-GitHubToken {
   return $line.Substring('password='.Length)
 }
 
+# Release notes: this version's section of CHANGELOG.md (also in version.json).
+$changelog = [IO.File]::ReadAllText((Resolve-Path 'CHANGELOG.md'), [Text.Encoding]::UTF8)
+$m = [regex]::Match($changelog, "(?ms)^## $([regex]::Escape($version))\b[^\n]*\n(.*?)(?=^## |\z)")
+if (-not $m.Success) { throw "CHANGELOG.md has no '## $version' section." }
+$title = ($m.Value -split "`n")[0].TrimStart('#', ' ').Trim()
+$notes = $m.Groups[1].Value.Trim()
+
 if (-not $PageOnly) {
   if (-not (Test-Path 'android/key.properties')) {
     throw 'android/key.properties is missing: the APK would be signed with the debug key.'
@@ -60,13 +70,6 @@ if (-not $PageOnly) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   }
   if (-not (Test-Path $apk)) { throw "$apk not found: run without -SkipBuild." }
-
-  # Release notes: this version's section of CHANGELOG.md.
-  $changelog = [IO.File]::ReadAllText((Resolve-Path 'CHANGELOG.md'), [Text.Encoding]::UTF8)
-  $m = [regex]::Match($changelog, "(?ms)^## $([regex]::Escape($version))\b[^\n]*\n(.*?)(?=^## |\z)")
-  if (-not $m.Success) { throw "CHANGELOG.md has no '## $version' section." }
-  $title = ($m.Value -split "`n")[0].TrimStart('#', ' ').Trim()
-  $notes = $m.Groups[1].Value.Trim()
 
   $headers = @{
     Authorization = "Bearer $(Get-GitHubToken)"
@@ -115,6 +118,31 @@ $html = $html.
   Replace('{{SHA256}}', $sha256).
   Replace('{{YEAR}}', (Get-Date).Year.ToString())
 [IO.File]::WriteAllText($page, $html, (New-Object Text.UTF8Encoding $false))
+
+# version.json: the app checks it at launch and in the background, and offers
+# the update. min_version forces older builds to update: -Required sets it to
+# this version; otherwise the live value carries over, so a required update
+# stays required after later optional ones.
+$minVersion = ''
+if ($Required) {
+  $minVersion = $version
+} else {
+  try {
+    $live = Invoke-RestMethod 'https://masroofyapp.web.app/version.json'
+    if ($live.min_version) { $minVersion = [string]$live.min_version }
+  } catch {
+    Write-Host 'No live version.json yet; min_version stays empty.'
+  }
+}
+$manifest = [ordered]@{
+  version = $version
+  min_version = $minVersion
+  url = 'https://masroofyapp.web.app'
+  apk = "https://github.com/$repo/releases/download/$tag/$assetName"
+  title = $title
+  notes = $notes
+} | ConvertTo-Json
+[IO.File]::WriteAllText((Join-Path (Resolve-Path $site) 'version.json'), $manifest, (New-Object Text.UTF8Encoding $false))
 
 firebase deploy --only hosting
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

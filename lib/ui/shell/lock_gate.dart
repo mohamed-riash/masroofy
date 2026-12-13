@@ -80,14 +80,34 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        widget.child,
-        if (_locked)
-          Positioned.fill(child: _LockScreen(onUnlock: _unlock)),
-      ],
+    return _LockScope(
+      locked: _locked,
+      child: Stack(
+        children: [
+          widget.child,
+          if (_locked)
+            Positioned.fill(child: _LockScreen(onUnlock: _unlock)),
+        ],
+      ),
     );
   }
+}
+
+/// Lets widgets under [LockGate] wait for the unlock before showing dialogs,
+/// which would otherwise open on top of the lock screen.
+class _LockScope extends InheritedWidget {
+  const _LockScope({required this.locked, required super.child});
+
+  final bool locked;
+
+  @override
+  bool updateShouldNotify(_LockScope old) => locked != old.locked;
+}
+
+extension LockState on BuildContext {
+  /// True while the lock screen covers the app. Rebuilds on change.
+  bool get isAppLocked =>
+      dependOnInheritedWidgetOfExactType<_LockScope>()?.locked ?? false;
 }
 
 class _LockScreen extends StatelessWidget {

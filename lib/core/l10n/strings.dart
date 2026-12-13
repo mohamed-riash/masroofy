@@ -441,8 +441,30 @@ class S {
   String get developedBy => 'By M.Riash';
   String get developer => _('المطوّر', 'Developer');
   String get portfolio => _('أعمالي (البورتفوليو)', 'Portfolio');
-  String get emailMe => _('راسلني', 'Email me');
   String get couldNotOpenLink => _('مقدرناش نفتح الرابط', 'Could not open the link');
+
+  // ---------------------------------------------------------------- Updates
+  String get checkForUpdates => _('تحقق من التحديثات', 'Check for updates');
+  String get checkingForUpdates => _('بندوّر على تحديث...', 'Checking for updates...');
+  String get upToDate => _('عندك أحدث نسخة', 'You have the latest version');
+  String get updateCheckFailed => _('مقدرناش نتأكد، اتأكد من النت وجرب تاني',
+      'Could not check. Check your connection and try again');
+  String updateAvailableTitle(String v) =>
+      _('فيه نسخة جديدة $v', 'Version $v is available');
+  String get updateAvailableBody => _(
+      'نزّل النسخة الجديدة من صفحة التحميل وثبّتها فوق القديمة، بياناتك هتفضل زي ما هي.',
+      'Download it from the download page and install it over this one. Your data stays as it is.');
+  String get updateRequiredBody => _(
+      'النسخة دي محتاجة تتحدث عشان تكمل تستخدم التطبيق. بياناتك هتفضل زي ما هي.',
+      'This version needs an update before you can keep using the app. Your data stays as it is.');
+  String get whatsNew => _('الجديد', 'What\'s new');
+  String get updateNow => _('تحديث', 'Update');
+  String get later => _('بعدين', 'Later');
+  String get updateChannel => _('التحديثات', 'Updates');
+  String get updateNotificationTitle =>
+      _('نسخة جديدة من مصروفي', 'A new Masroofy version');
+  String updateNotificationBody(String v) =>
+      _('الإصدار $v نزل، دوس هنا عشان تحمّله', 'Version $v is out. Tap to download it');
 
   // ---------------------------------------------------------------- Notifications
   String get reminderChannel => _('التذكيرات', 'Reminders');

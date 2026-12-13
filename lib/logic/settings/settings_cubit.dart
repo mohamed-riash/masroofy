@@ -68,7 +68,9 @@ class SettingsCubit extends Cubit<SettingsState> {
   final SharedPreferences _prefs;
 
   static const _kTheme = 'theme_mode';
-  static const _kLang = 'language';
+  /// Also read by the background update check, which has no cubit.
+  static const languageKey = 'language';
+  static const _kLang = languageKey;
   static const _kCurrency = 'currency';
   static const _kBiometric = 'biometric_lock';
   static const _kBills = 'bill_reminders';
