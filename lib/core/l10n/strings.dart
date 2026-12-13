@@ -438,8 +438,11 @@ class S {
   String get account => _('الحساب', 'Account');
   String get about => _('عن التطبيق', 'About');
   String version(String v) => _('الإصدار $v', 'Version $v');
-  String get madeWithLove =>
-      _('معمول بحب في مصر 🇪🇬', 'Made with love in Egypt 🇪🇬');
+  String get developedBy => 'By M.Riash';
+  String get developer => _('المطوّر', 'Developer');
+  String get portfolio => _('أعمالي (البورتفوليو)', 'Portfolio');
+  String get emailMe => _('راسلني', 'Email me');
+  String get couldNotOpenLink => _('مقدرناش نفتح الرابط', 'Could not open the link');
 
   // ---------------------------------------------------------------- Notifications
   String get reminderChannel => _('التذكيرات', 'Reminders');
