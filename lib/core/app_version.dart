@@ -1,6 +1,6 @@
 /// Version of this build. Must match `version:` in pubspec.yaml
 /// (test/app_version_test.dart checks it).
-const String kAppVersion = '2.1.2';
+const String kAppVersion = '2.2.0';
 
 /// Compares dotted versions such as `2.1.10` and `2.2`: negative when [a] is
 /// older than [b], zero when equal, positive when newer. Missing or

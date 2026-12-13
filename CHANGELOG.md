@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.2.0 — Update notices
 
 ### New
 - Update notices: the app checks the download page for a newer version when
