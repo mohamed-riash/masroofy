@@ -20,7 +20,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 /// Shown in Settings; must match `version:` in pubspec.yaml
 /// (test/app_version_test.dart checks it).
-const String kAppVersion = '2.1.1';
+const String kAppVersion = '2.1.2';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

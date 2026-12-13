@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.2 — Meet the developer
+
+### New
+- A Developer section at the bottom of Settings with links to the
+  developer's portfolio, GitHub, LinkedIn, Facebook, Instagram and TikTok,
+  and an email shortcut. Links open in the browser or the matching app.
+
+### Changed
+- The line under the logo in Settings now reads "By M.Riash".
+
 ## 2.1.1 — Safer amounts
 
 ### Fixed
