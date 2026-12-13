@@ -10,6 +10,7 @@ import 'package:masroofy/logic/finance/finance_cubit.dart';
 import 'package:masroofy/logic/rates/rates_cubit.dart';
 import 'package:masroofy/logic/settings/settings_cubit.dart';
 import 'package:masroofy/services/notification_service.dart';
+import 'package:masroofy/services/update_service.dart';
 import 'package:masroofy/ui/auth/auth_screen.dart';
 import 'package:masroofy/ui/auth/onboarding_screen.dart';
 import 'package:masroofy/ui/common/app_logo.dart';
@@ -29,6 +30,7 @@ class MasroofyApp extends StatelessWidget {
       providers: [
         RepositoryProvider(create: (_) => AuthRepository()),
         RepositoryProvider(create: (_) => RatesRepository(prefs)),
+        RepositoryProvider(create: (_) => UpdateService(prefs)),
       ],
       child: MultiBlocProvider(
         providers: [

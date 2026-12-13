@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:masroofy/app.dart';
+import 'package:masroofy/core/app_version.dart';
 import 'package:masroofy/core/developer.dart';
 import 'package:masroofy/core/theme/app_colors.dart';
 import 'package:masroofy/core/ui.dart';
@@ -16,11 +17,9 @@ import 'package:masroofy/ui/common/app_scope.dart';
 import 'package:masroofy/ui/common/widgets.dart';
 import 'package:masroofy/ui/planning/categories_screen.dart';
 import 'package:masroofy/ui/settings/account_screen.dart';
+import 'package:masroofy/services/update_service.dart';
+import 'package:masroofy/ui/shell/update_prompt.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-/// Shown in Settings; must match `version:` in pubspec.yaml
-/// (test/app_version_test.dart checks it).
-const String kAppVersion = '2.1.2';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -228,6 +227,15 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
           ]),
+          SectionHeader(s.about),
+          _Group(children: [
+            _Tile(
+              icon: Icons.system_update_rounded,
+              title: s.checkForUpdates,
+              subtitle: s.version(kAppVersion),
+              onTap: () => _checkForUpdates(context),
+            ),
+          ]),
           SectionHeader(s.developer),
           _Group(children: [
             _LinkTile(
@@ -235,36 +243,6 @@ class SettingsScreen extends StatelessWidget {
                 title: s.portfolio,
                 subtitle: 'mohamed-portfolio-v10.vercel.app',
                 url: Developer.portfolio),
-            const _LinkTile(
-                icon: Icons.code_rounded,
-                title: 'GitHub',
-                subtitle: 'mohamed-riash',
-                url: Developer.github),
-            const _LinkTile(
-                icon: Icons.work_outline_rounded,
-                title: 'LinkedIn',
-                subtitle: 'mo7med-fayez',
-                url: Developer.linkedin),
-            const _LinkTile(
-                icon: Icons.facebook_rounded,
-                title: 'Facebook',
-                subtitle: 'Mohamed Fayez',
-                url: Developer.facebook),
-            const _LinkTile(
-                icon: Icons.camera_alt_outlined,
-                title: 'Instagram',
-                subtitle: '@8_mx7',
-                url: Developer.instagram),
-            const _LinkTile(
-                icon: Icons.tiktok_rounded,
-                title: 'TikTok',
-                subtitle: '@mfs_f51',
-                url: Developer.tiktok),
-            _LinkTile(
-                icon: Icons.mail_outline_rounded,
-                title: s.emailMe,
-                subtitle: Developer.email,
-                url: 'mailto:${Developer.email}?subject=${Uri.encodeComponent(s.appName)}'),
           ]),
           const SizedBox(height: 28),
           const Center(child: AppLogo(size: 56)),
@@ -278,6 +256,24 @@ class SettingsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Asked for by the user, so it ignores "Later" and says when there is
+/// nothing new.
+Future<void> _checkForUpdates(BuildContext context) async {
+  final s = context.s;
+  final service = context.read<UpdateService>();
+  context.toast(s.checkingForUpdates);
+  final update = await service.fetchLatest();
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).hideCurrentSnackBar();
+  if (update == null) {
+    context.toast(s.updateCheckFailed, error: true);
+  } else if (!update.isNewer) {
+    context.toast(s.upToDate);
+  } else {
+    await showUpdateDialog(context, update, service);
   }
 }
 
