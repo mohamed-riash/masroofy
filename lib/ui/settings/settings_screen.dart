@@ -340,8 +340,14 @@ class _LinkTile extends StatelessWidget {
     return ListTile(
       leading: Icon(icon),
       title: Text(title),
-      subtitle: Text(subtitle, textDirection: TextDirection.ltr),
-      trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+      // Handles and addresses read left to right but stay aligned with the
+      // title, which sits on the right in Arabic.
+      subtitle: Text(subtitle,
+          textDirection: TextDirection.ltr,
+          textAlign: Directionality.of(context) == TextDirection.rtl
+              ? TextAlign.right
+              : TextAlign.left),
+      trailing: const Icon(Icons.arrow_outward_rounded, size: 20),
       onTap: () async {
         var opened = false;
         try {
